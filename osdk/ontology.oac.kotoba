@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-4923
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.roadfreightdispatch.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-4923")
+  (:iri-base "https://itonami.cloud/ns/road-freight-dispatch#")
+
+  (class :road-freight-dispatch/FreightLoad
+    (:extends [:kotoba/Resource])
+    (:implements [:road-freight-dispatch/DomainGovernedArtifact])
+    (:primary-key :road-freight-dispatch/loadId)
+    (:required [:road-freight-dispatch/loadId :road-freight-dispatch/manifestNumber :road-freight-dispatch/originFacility :road-freight-dispatch/destinationFacility :road-freight-dispatch/totalWeightKg :road-freight-dispatch/hazmatFlag :road-freight-dispatch/truckId :road-freight-dispatch/assignmentId])
+    (:invariant "A truck may not be dispatched with a load exceeding its maxPayloadKg, and no driver may be assigned beyond remaining hours-of-service.")
+    (:meaning "Supervises the dispatch superstep loop, enforcing load-truck assignment invariants and hours-of-service compliance before allowing a dispatc"))
+
+  (class :road-freight-dispatch/TruckUnit
+    (:extends [:kotoba/Resource])
+    (:implements [:road-freight-dispatch/DomainGovernedArtifact])
+    (:primary-key :road-freight-dispatch/truckId)
+    (:required [:road-freight-dispatch/truckId :road-freight-dispatch/licensePlate :road-freight-dispatch/maxPayloadKg :road-freight-dispatch/maintenanceDueDate :road-freight-dispatch/operationalStatus :road-freight-dispatch/odometerKm])
+    (:invariant "Every FreightLoad must have a valid manifestNumber, originFacility, destinationFacility, and totalWeightKg before it can be dispatched.")
+    (:meaning "Validates freight load manifests for completeness, hazmat classification accuracy, and weight-to-capacity compliance before dispatch authori"))
+
+  (class :road-freight-dispatch/DeliveryRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:road-freight-dispatch/DomainGovernedArtifact])
+    (:primary-key :road-freight-dispatch/deliveryId)
+    (:required [:road-freight-dispatch/deliveryId :road-freight-dispatch/loadId :road-freight-dispatch/driverId :road-freight-dispatch/deliveredAt :road-freight-dispatch/proofOfDeliveryUrl :road-freight-dispatch/exceptionCode])
+    (:invariant "A TruckUnit with an open MaintenanceOrder of status 'in-progress' must have operationalStatus set to 'in-shop' and cannot be dispatched.")
+    (:meaning "Coordinates maintenance orders with registered vendors, ensuring trucks are grounded when maintenance is overdue and reactivated upon comple"))
+
+  (class :road-freight-dispatch/DriverAssignment
+    (:extends [:kotoba/Resource])
+    (:implements [:road-freight-dispatch/DomainGovernedArtifact])
+    (:primary-key :road-freight-dispatch/assignmentId)
+    (:required [:road-freight-dispatch/assignmentId :road-freight-dispatch/driverId :road-freight-dispatch/truckId :road-freight-dispatch/loadId :road-freight-dispatch/hoursOfServiceUsed :road-freight-dispatch/hoursOfServiceRemaining :road-freight-dispatch/assignedAt])
+    (:invariant "A SafetyConcern with severity 'critical' and resolved=false must block any dispatch action involving the related load or truck.")
+    (:meaning "Monitors safety concerns and escalates critical-severity flags to the dispatch governor, blocking affected loads or trucks until resolution."))
+
+  (class :road-freight-dispatch/MaintenanceOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:road-freight-dispatch/DomainGovernedArtifact])
+    (:primary-key :road-freight-dispatch/orderId)
+    (:required [:road-freight-dispatch/orderId :road-freight-dispatch/truckId :road-freight-dispatch/vendorId :road-freight-dispatch/issueDescription :road-freight-dispatch/estimatedCostYen :road-freight-dispatch/status :road-freight-dispatch/openedAt])
+    (:invariant "Every DeliveryRecord must have a non-null deliveredAt timestamp and a valid proofOfDeliveryUrl or exceptionCode before being committed to th")
+    (:meaning "Maintains an immutable audit trail of all delivery records, ensuring proof-of-delivery completeness and exception-code traceability."))
+
+  (class :road-freight-dispatch/SafetyConcern
+    (:extends [:kotoba/Resource])
+    (:implements [:road-freight-dispatch/DomainGovernedArtifact])
+    (:primary-key :road-freight-dispatch/concernId)
+    (:required [:road-freight-dispatch/concernId :road-freight-dispatch/concernType :road-freight-dispatch/severity :road-freight-dispatch/relatedLoadId :road-freight-dispatch/relatedTruckId :road-freight-dispatch/flaggedAt :road-freight-dispatch/resolved :road-freight-dispatch/loadId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A flagged safety or compliance concern related to a load, driver, or truck, including hazmat and hours-of-service violations."))
+
+  (relation :road-freight-dispatch/truckCarriesLoad
+    (:from :road-freight-dispatch/TruckUnit)
+    (:to :road-freight-dispatch/FreightLoad)
+    (:foreign-key :road-freight-dispatch/truckId))
+
+  (relation :road-freight-dispatch/loadHasDelivery
+    (:from :road-freight-dispatch/FreightLoad)
+    (:to :road-freight-dispatch/DeliveryRecord)
+    (:foreign-key :road-freight-dispatch/loadId))
+
+  (relation :road-freight-dispatch/driverAssignedToLoad
+    (:from :road-freight-dispatch/DriverAssignment)
+    (:to :road-freight-dispatch/FreightLoad)
+    (:foreign-key :road-freight-dispatch/assignmentId))
+
+  (relation :road-freight-dispatch/truckHasMaintenance
+    (:from :road-freight-dispatch/TruckUnit)
+    (:to :road-freight-dispatch/MaintenanceOrder)
+    (:foreign-key :road-freight-dispatch/truckId))
+
+  (relation :road-freight-dispatch/loadHasSafetyConcern
+    (:from :road-freight-dispatch/FreightLoad)
+    (:to :road-freight-dispatch/SafetyConcern)
+    (:foreign-key :road-freight-dispatch/loadId))
+
+  (action :road-freight-dispatch/dispatch-load-to-truck
+    (:target :road-freight-dispatch/FreightLoad)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assign a freight load to an available truck and create a driver assignment for the dispatch run."))
+
+  (action :road-freight-dispatch/complete-delivery
+    (:target :road-freight-dispatch/DeliveryRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a delivery record as completed with timestamp, proof-of-delivery reference, and any exception codes."))
+
+  (action :road-freight-dispatch/open-maintenance-order
+    (:target :road-freight-dispatch/MaintenanceOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new maintenance work order for a truck, specifying vendor, issue description, and estimated cost."))
+
+  (action :road-freight-dispatch/flag-safety-concern
+    (:target :road-freight-dispatch/SafetyConcern)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Raise a safety or compliance concern against a load, truck, or driver with severity classification."))
+
+  (action :road-freight-dispatch/resolve-safety-concern
+    (:target :road-freight-dispatch/SafetyConcern)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a previously flagged safety concern as resolved after corrective action has been taken."))
+
+)
