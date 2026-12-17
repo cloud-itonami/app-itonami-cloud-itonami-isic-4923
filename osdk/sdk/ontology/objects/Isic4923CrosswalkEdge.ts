@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FreightLoad } from './FreightLoad.js';
+import type { Isic4923ConceptNode } from './Isic4923ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace DriverAssignment {
+export namespace Isic4923CrosswalkEdge {
   export type PropertyKeys =
-    | 'assignedAt'
-    | 'assignmentId'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'driverId'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hoursOfServiceRemaining'
-    | 'hoursOfServiceUsed'
-    | 'loadId'
-    | 'truckId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assignedLoads: FreightLoad.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic4923ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssignedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assignedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AssignmentId'
+     *   display name: 'ConceptNodeId'
      */
-    readonly assignmentId: $PropType['string'];
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,9 +58,9 @@ export namespace DriverAssignment {
     /**
      *   property status: active
      *
-     *   display name: 'DriverId'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly driverId: $PropType['string'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -81,27 +82,33 @@ export namespace DriverAssignment {
     /**
      *   property status: active
      *
-     *   display name: 'HoursOfServiceRemaining'
+     *   display name: 'MappingRelation'
      */
-    readonly hoursOfServiceRemaining: $PropType['double'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HoursOfServiceUsed'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly hoursOfServiceUsed: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LoadId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly loadId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TruckId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly truckId: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +124,35 @@ export namespace DriverAssignment {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<DriverAssignment, DriverAssignment.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic4923CrosswalkEdge, Isic4923CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DriverAssignment.Props = keyof DriverAssignment.Props,
-  > = $Osdk.Instance<DriverAssignment, OPTIONS, K>;
+    K extends keyof Isic4923CrosswalkEdge.Props = keyof Isic4923CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic4923CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DriverAssignment.Props = keyof DriverAssignment.Props,
+    K extends keyof Isic4923CrosswalkEdge.Props = keyof Isic4923CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface DriverAssignment extends $ObjectTypeDefinition {
+export interface Isic4923CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'DriverAssignment';
-  primaryKeyApiName: 'assignmentId';
+  apiName: 'Isic4923CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: DriverAssignment.ObjectSet;
-    props: DriverAssignment.Props;
-    linksType: DriverAssignment.Links;
-    strictProps: DriverAssignment.StrictProps;
-    requiredProps: 'assignmentId';
-    apiName: 'DriverAssignment';
-    description: 'An assignment linking a driver to a specific truck and load for a dispatch run, tracking hours-of-service compliance.';
-    displayName: 'Driver Assignment';
+    objectSet: Isic4923CrosswalkEdge.ObjectSet;
+    props: Isic4923CrosswalkEdge.Props;
+    linksType: Isic4923CrosswalkEdge.Links;
+    strictProps: Isic4923CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic4923CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-4923 concepts to external registries.';
+    displayName: 'ISIC-4923 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +160,30 @@ export interface DriverAssignment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedLoads: $ObjectMetadata.Link<FreightLoad, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic4923ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'assignmentId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssignedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      assignedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AssignmentId'
+       *   display name: 'ConceptNodeId'
        */
-      assignmentId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,9 +193,9 @@ export interface DriverAssignment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DriverId'
+       *   display name: 'CrosswalkEdgeId'
        */
-      driverId: $PropertyDef<'string', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,27 +217,33 @@ export interface DriverAssignment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HoursOfServiceRemaining'
+       *   display name: 'MappingRelation'
        */
-      hoursOfServiceRemaining: $PropertyDef<'double', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HoursOfServiceUsed'
+       *   display name: 'OntologyVerificationState'
        */
-      hoursOfServiceUsed: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LoadId'
+       *   display name: 'RepositoryAnchorId'
        */
-      loadId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TruckId'
+       *   display name: 'TargetConceptCode'
        */
-      truckId: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +257,21 @@ export interface DriverAssignment extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.DriverAssignment';
+    rid: 'ri.Isic4923CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'assignmentId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const DriverAssignment = {
+export const Isic4923CrosswalkEdge = {
   type: 'object',
-  apiName: 'DriverAssignment',
+  apiName: 'Isic4923CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'assignmentId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.DriverAssignment',
+    rid: 'ri.Isic4923CrosswalkEdge',
   },
-} satisfies DriverAssignment & { internalDoNotUseMetadata: { rid: string } } as DriverAssignment;
+} satisfies Isic4923CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic4923CrosswalkEdge;
