@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TruckUnit } from './TruckUnit.js';
+import type { Isic4923SchemeEntry } from './Isic4923SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,27 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace MaintenanceOrder {
+export namespace Isic4923Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'estimatedCostYen'
     | 'executionMode'
     | 'governanceStatus'
-    | 'issueDescription'
-    | 'openedAt'
-    | 'orderId'
-    | 'status'
-    | 'truckId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'vendorId';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly servicedTruck: $SingleLinkAccessor<TruckUnit>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic4923SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,12 +58,6 @@ export namespace MaintenanceOrder {
     /**
      *   property status: active
      *
-     *   display name: 'EstimatedCostYen'
-     */
-    readonly estimatedCostYen: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -69,33 +70,39 @@ export namespace MaintenanceOrder {
     /**
      *   property status: active
      *
-     *   display name: 'IssueDescription'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly issueDescription: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OpenedAt'
+     *   display name: 'ReceiptId'
      */
-    readonly openedAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'OrderId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly orderId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'RootCid'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TruckId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly truckId: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -111,41 +118,41 @@ export namespace MaintenanceOrder {
     /**
      *   property status: active
      *
-     *   display name: 'VendorId'
+     *   display name: 'VerifiedAt'
      */
-    readonly vendorId: $PropType['string'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<MaintenanceOrder, MaintenanceOrder.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic4923Receipt, Isic4923Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MaintenanceOrder.Props = keyof MaintenanceOrder.Props,
-  > = $Osdk.Instance<MaintenanceOrder, OPTIONS, K>;
+    K extends keyof Isic4923Receipt.Props = keyof Isic4923Receipt.Props,
+  > = $Osdk.Instance<Isic4923Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MaintenanceOrder.Props = keyof MaintenanceOrder.Props,
+    K extends keyof Isic4923Receipt.Props = keyof Isic4923Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface MaintenanceOrder extends $ObjectTypeDefinition {
+export interface Isic4923Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'MaintenanceOrder';
-  primaryKeyApiName: 'orderId';
+  apiName: 'Isic4923Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: MaintenanceOrder.ObjectSet;
-    props: MaintenanceOrder.Props;
-    linksType: MaintenanceOrder.Links;
-    strictProps: MaintenanceOrder.StrictProps;
-    requiredProps: 'orderId';
-    apiName: 'MaintenanceOrder';
-    description: 'A fleet maintenance work order for a truck, coordinating with registered vendors and tracking repair progress.';
-    displayName: 'Maintenance Order';
+    objectSet: Isic4923Receipt.ObjectSet;
+    props: Isic4923Receipt.Props;
+    linksType: Isic4923Receipt.Links;
+    strictProps: Isic4923Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic4923Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-4923.';
+    displayName: 'ISIC-4923 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,18 +160,24 @@ export interface MaintenanceOrder extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      servicedTruck: $ObjectMetadata.Link<TruckUnit, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic4923SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'orderId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,12 +193,6 @@ export interface MaintenanceOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EstimatedCostYen'
-       */
-      estimatedCostYen: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -198,33 +205,39 @@ export interface MaintenanceOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IssueDescription'
+       *   display name: 'OntologyVerificationState'
        */
-      issueDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OpenedAt'
+       *   display name: 'ReceiptId'
        */
-      openedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OrderId'
+       *   display name: 'RepositoryAnchorId'
        */
-      orderId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'RootCid'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TruckId'
+       *   display name: 'SchemeEntryId'
        */
-      truckId: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,25 +253,25 @@ export interface MaintenanceOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VendorId'
+       *   display name: 'VerifiedAt'
        */
-      vendorId: $PropertyDef<'string', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.MaintenanceOrder';
+    rid: 'ri.Isic4923Receipt';
     status: 'ACTIVE';
-    titleProperty: 'orderId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const MaintenanceOrder = {
+export const Isic4923Receipt = {
   type: 'object',
-  apiName: 'MaintenanceOrder',
+  apiName: 'Isic4923Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'orderId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.MaintenanceOrder',
+    rid: 'ri.Isic4923Receipt',
   },
-} satisfies MaintenanceOrder & { internalDoNotUseMetadata: { rid: string } } as MaintenanceOrder;
+} satisfies Isic4923Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic4923Receipt;

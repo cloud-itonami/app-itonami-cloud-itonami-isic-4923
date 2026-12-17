@@ -8,13 +8,25 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace dispatchLoadToTruck {
+export namespace confirmTaxonomyScheme {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    assignmentId: {
-      displayName: 'AssignmentId';
+    canonicalParentScheme: {
+      displayName: 'CanonicalParentScheme';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    codebookDigest: {
+      displayName: 'CodebookDigest';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     createdAt: {
@@ -22,12 +34,6 @@ export namespace dispatchLoadToTruck {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    destinationFacility: {
-      displayName: 'DestinationFacility';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -47,40 +53,34 @@ export namespace dispatchLoadToTruck {
       nullable: false;
       type: 'string';
     };
-    hazmatFlag: {
-      displayName: 'HazmatFlag';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    loadId: {
-      displayName: 'LoadId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    revisionLabel: {
+      displayName: 'RevisionLabel';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeCode: {
+      displayName: 'SchemeCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    manifestNumber: {
-      displayName: 'ManifestNumber';
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
       multiplicity: false;
       nullable: false;
-      type: 'string';
-    };
-    originFacility: {
-      displayName: 'OriginFacility';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    totalWeightKg: {
-      displayName: 'TotalWeightKg';
-      multiplicity: false;
-      nullable: true;
-      type: 'double';
-    };
-    truckId: {
-      displayName: 'TruckId';
-      multiplicity: false;
-      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -98,14 +98,16 @@ export namespace dispatchLoadToTruck {
   };
 
   /**
-   * Assign a freight load to an available truck and create a driver assignment for the dispatch run.
+   * Confirm ISIC-4923 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
    */
   export interface Params {
-    readonly assignmentId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalParentScheme: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly codebookDigest: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly destinationFacility: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -113,17 +115,15 @@ export namespace dispatchLoadToTruck {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly hazmatFlag?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly loadId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly manifestNumber: ActionParam.PrimitiveType<'string'>;
+    readonly revisionLabel?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly originFacility: ActionParam.PrimitiveType<'string'>;
+    readonly schemeCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly totalWeightKg?: ActionParam.PrimitiveType<'double'> | null;
-
-    readonly truckId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly schemeEntryId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,70 +133,70 @@ export namespace dispatchLoadToTruck {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Assign a freight load to an available truck and create a driver assignment for the dispatch run.
+     * Confirm ISIC-4923 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: dispatchLoadToTruck.Params,
+      args: confirmTaxonomyScheme.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<dispatchLoadToTruck.Params>,
+      args: ReadonlyArray<confirmTaxonomyScheme.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Assign a freight load to an available truck and create a driver assignment for the dispatch run.
+ * Confirm ISIC-4923 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [assignmentId]
+ * @param {ActionParam.PrimitiveType<"string">} canonicalParentScheme
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} codebookDigest
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} destinationFacility
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [hazmatFlag]
- * @param {ActionParam.PrimitiveType<"string">} loadId
- * @param {ActionParam.PrimitiveType<"string">} manifestNumber
- * @param {ActionParam.PrimitiveType<"string">} originFacility
- * @param {ActionParam.PrimitiveType<"double">} [totalWeightKg]
- * @param {ActionParam.PrimitiveType<"string">} [truckId]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [revisionLabel]
+ * @param {ActionParam.PrimitiveType<"string">} schemeCode
+ * @param {ActionParam.PrimitiveType<"string">} schemeEntryId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface dispatchLoadToTruck extends ActionDefinition<dispatchLoadToTruck.Signatures> {
+export interface confirmTaxonomyScheme extends ActionDefinition<confirmTaxonomyScheme.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'dispatchLoadToTruck';
-    description: 'Assign a freight load to an available truck and create a driver assignment for the dispatch run.';
-    displayName: 'Dispatch Load to Truck';
+    apiName: 'confirmTaxonomyScheme';
+    description: 'Confirm ISIC-4923 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.';
+    displayName: 'Confirm Taxonomy Scheme';
     modifiedEntities: {
-      FreightLoad: {
+      Isic4923SchemeEntry: {
         created: true;
         modified: false;
       };
     };
-    parameters: dispatchLoadToTruck.ParamsDefinition;
-    rid: 'ri.action.dispatch-load-to-truck';
+    parameters: confirmTaxonomyScheme.ParamsDefinition;
+    rid: 'ri.action.confirm-taxonomy-scheme';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'dispatch-load-to-truck';
+    unsanitizedApiName: 'confirm-taxonomy-scheme';
 
-    signatures: dispatchLoadToTruck.Signatures;
+    signatures: confirmTaxonomyScheme.Signatures;
   };
-  apiName: 'dispatchLoadToTruck';
+  apiName: 'confirmTaxonomyScheme';
   type: 'action';
-  unsanitizedApiName: 'dispatch-load-to-truck';
+  unsanitizedApiName: 'confirm-taxonomy-scheme';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const dispatchLoadToTruck: dispatchLoadToTruck = {
-  apiName: 'dispatchLoadToTruck',
+export const confirmTaxonomyScheme: confirmTaxonomyScheme = {
+  apiName: 'confirmTaxonomyScheme',
   type: 'action',
-  unsanitizedApiName: 'dispatch-load-to-truck',
+  unsanitizedApiName: 'confirm-taxonomy-scheme',
   osdkMetadata: $osdkMetadata,
 };
